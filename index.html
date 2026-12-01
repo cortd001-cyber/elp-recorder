@@ -12,7 +12,7 @@
   .brand { display:flex; align-items:center; gap:10px; padding:10px 18px; font-size:20px; font-weight:bold; } .brand b { color:var(--red); }
   header { background:var(--navy); color:#fff; padding:10px 18px; font-weight:bold; display:flex; justify-content:space-between; border-bottom:3px solid var(--red); }
   main { border:3px solid var(--navy); margin:14px; }
-  main { padding:16px 18px; max-width:620px; margin:auto; }
+  main { padding:16px 18px; max-width:760px; margin:auto; }
   .prompt { background:#eef3f8; border-left:5px solid var(--navy); padding:12px 14px; border-radius:8px; font-weight:bold; }
   .pic { background:#fff; border:1px solid var(--line); border-radius:10px; padding:6px; margin-top:10px; } .pic img { display:block; width:100%; height:auto; max-height:380px; object-fit:contain; }
   .state { text-align:center; font-weight:bold; min-height:26px; margin-top:6px; }
@@ -135,6 +135,7 @@ function intro() {
     There is no timer. Take your time.</p><p><b>First, let’s check your microphone.</b></p>
     <div class="row"><button class="primary" id="go">🎙 Turn on the microphone</button></div><p class="state" id="st"></p>`;
   $('#go').onclick = async () => {
+    try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {}   // full screen, like the other parts
     try { await openMic(); }
     catch (e) { $('#st').innerHTML = '<span class="err">The microphone is blocked. Click the microphone icon in the address bar, choose Allow, and try again.</span>'; return; }
     micCheck();
